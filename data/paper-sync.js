@@ -4,7 +4,7 @@ window.PAPER_SYNC = {
     "arxivId": "2404.08518",
     "version": "v11",
     "revisionDate": "29 Oct 2026",
-    "checkedAt": "2026-10-30",
+    "checkedAt": "2026-11-29",
     "syncedAt": "2026-10-30",
     "versionUrl": "https://arxiv.org/abs/2404.08518v11",
     "changeUrl": "https://arxiv.org/html/2404.08518v11#S8"
@@ -1270,21 +1270,8 @@ window.PAPER_SYNC = {
     }
   ],
   "lastReport": {
-    "trackedOpenEntries": 112,
-    "coverageVersions": "v10 to v11",
-    "entriesStillPresent": 88,
-    "bodyCoverage": 0.7857,
-    "accountedCoverage": 0.9732,
-    "unexplainedOpenEntries": 3,
-    "unexplainedEntryIds": [
-      "table-12-9",
-      "table-12-12",
-      "table-12-18"
-    ],
-    "changeMathExpressions": 61,
-    "resolvedEntryAppearances": 21,
-    "resolvedUniqueEquations": 21,
-    "changeLogHasResolutionLanguage": true,
-    "version": "v10 to v11"
+    "version": "v11",
+    "result": "No newer arXiv version found",
+    "checkedAt": "2026-11-29"
   }
 };
