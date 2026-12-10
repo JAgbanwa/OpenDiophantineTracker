@@ -1,4 +1,4 @@
-# Open Diophantine Tracker
+# Open Diophantine Tracker 
 
 Open Diophantine Tracker is a public, dependency-free static website for monitoring progress on the open problems in
 Bogdan Grechuk's paper `arXiv:2404.08518`, "A systematic approach to Diophantine equations: open problems."
