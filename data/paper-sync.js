@@ -2,12 +2,12 @@ window.PAPER_SYNC = {
   "schemaVersion": 1,
   "paper": {
     "arxivId": "2404.08518",
-    "version": "v11",
-    "revisionDate": "29 Oct 2026",
-    "checkedAt": "2026-11-29",
-    "syncedAt": "2026-10-30",
-    "versionUrl": "https://arxiv.org/abs/2404.08518v11",
-    "changeUrl": "https://arxiv.org/html/2404.08518v11#S8"
+    "version": "v13",
+    "revisionDate": "24 Dec 2026",
+    "checkedAt": "2026-12-25",
+    "syncedAt": "2026-12-25",
+    "versionUrl": "https://arxiv.org/abs/2404.08518v13",
+    "changeUrl": "https://arxiv.org/html/2404.08518v13#S8"
   },
   "resolvedEntries": [
     {
@@ -859,6 +859,446 @@ window.PAPER_SYNC = {
         "https://arxiv.org/html/2404.08518v11#S8.SS10"
       ],
       "detectedBy": "paper-change-log-review"
+    },
+    {
+      "id": "table-1-1",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-1-2",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-2",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-10",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-14",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-15",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-19",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-22",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-23",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-24",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-25",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-2-26",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-finhom-80",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-15",
+      "resolvedIn": "v11 to v12",
+      "resolvedDate": "7 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v11 to v12 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-three-monomial-26a",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-three-monomial-26b",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-three-monomial-26c",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-sym-hom-40",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-cyclic-hom-40",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-3-1",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-3-2",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-3-3",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-3-4",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-3-5",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-3-6",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-fin-three-monomial-42",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "narrative-three-monomial-46",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "positive-integer-equations-1",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "positive-integer-equations-2",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "positive-integer-equations-3",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-11-1",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-11-3",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-3",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-6",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-11",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-14",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-17",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-20",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-13-2",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-13-3",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-13-5",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-13-6",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-14-4",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "sync-v9-p7-reduced-equation",
+      "resolvedIn": "v12 to v13",
+      "resolvedDate": "24 Dec 2026",
+      "note": "Automatically matched to explicit resolution evidence in the paper's v12 to v13 change log and no longer present in the current open catalogue.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "detectedBy": "paper-change-log"
     }
   ],
   "sourceRemaps": [
@@ -1298,11 +1738,74 @@ window.PAPER_SYNC = {
         "changeLogHasResolutionLanguage": true,
         "version": "v10 to v11"
       }
+    },
+    {
+      "version": "v11 to v12",
+      "date": "7 Dec 2026",
+      "headline": "Automatic arXiv release synchronization.",
+      "bullets": [
+        "14 tracked appearance(s), representing 13 equation(s), moved to the solved archive.",
+        "Each match has explicit resolution evidence in the release change log and is absent from the new paper's open body."
+      ],
+      "links": [
+        "https://arxiv.org/html/2404.08518v12#S8"
+      ],
+      "generated": true,
+      "report": {
+        "trackedOpenEntries": 88,
+        "coverageVersions": "v11 to v13",
+        "entriesStillPresent": 44,
+        "bodyCoverage": 0.5,
+        "accountedCoverage": 1.0,
+        "unexplainedOpenEntries": 0,
+        "unexplainedEntryIds": [],
+        "changeMathExpressions": 27,
+        "resolvedEntryAppearances": 14,
+        "resolvedUniqueEquations": 13,
+        "changeLogHasResolutionLanguage": true,
+        "version": "v11 to v12"
+      }
+    },
+    {
+      "version": "v12 to v13",
+      "date": "24 Dec 2026",
+      "headline": "Automatic arXiv release synchronization.",
+      "bullets": [
+        "30 tracked appearance(s), representing 23 equation(s), moved to the solved archive.",
+        "Each match has explicit resolution evidence in the release change log and is absent from the new paper's open body."
+      ],
+      "links": [
+        "https://arxiv.org/html/2404.08518v13#S8"
+      ],
+      "generated": true,
+      "report": {
+        "trackedOpenEntries": 88,
+        "coverageVersions": "v11 to v13",
+        "entriesStillPresent": 44,
+        "bodyCoverage": 0.5,
+        "accountedCoverage": 1.0,
+        "unexplainedOpenEntries": 0,
+        "unexplainedEntryIds": [],
+        "changeMathExpressions": 192,
+        "resolvedEntryAppearances": 30,
+        "resolvedUniqueEquations": 23,
+        "changeLogHasResolutionLanguage": true,
+        "version": "v12 to v13"
+      }
     }
   ],
   "lastReport": {
-    "version": "v11",
-    "result": "No newer arXiv version found",
-    "checkedAt": "2026-11-29"
+    "trackedOpenEntries": 88,
+    "coverageVersions": "v11 to v13",
+    "entriesStillPresent": 44,
+    "bodyCoverage": 0.5,
+    "accountedCoverage": 1.0,
+    "unexplainedOpenEntries": 0,
+    "unexplainedEntryIds": [],
+    "changeMathExpressions": 192,
+    "resolvedEntryAppearances": 30,
+    "resolvedUniqueEquations": 23,
+    "changeLogHasResolutionLanguage": true,
+    "version": "v12 to v13"
   }
 };
