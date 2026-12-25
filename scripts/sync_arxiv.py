@@ -305,7 +305,15 @@ def equation_present(target: str, corpus: list[str]) -> bool:
     return any(key == equation_key(other) for other in corpus)
 
 
-TABLE_PATTERN = re.compile(r"\\begin\{(tabular\*?|array|longtable)\}(.*?)\\end\{\1\}", re.S)
+TABLE_PATTERN = re.compile(
+    r"\\begin\s*\{(tabular\*?|tabularx|array|longtable)\}(.*?)\\end\s*\{\1\}", re.S,
+)
+
+
+def table_text(tex: str) -> str:
+    """Ignore TeX spacing and presentation commands in headings and introductions."""
+    plain = re.sub(r"\\(?:[a-zA-Z]+|.)|[{}~]", " ", tex)
+    return " ".join(plain.split())
 
 
 def solution_tables(section: str) -> tuple[str, list[str]]:
@@ -317,8 +325,12 @@ def solution_tables(section: str) -> tuple[str, list[str]]:
         nonlocal previous_end
         intro = section[previous_end:match.start()]
         previous_end = match.end()
-        rows = re.split(r"\\\\(?:\[[^]]*\])?", match.group(2))
-        if not re.search(r"\bEquation\b.*&.*\bInteger\s+solutions\b", rows[0], re.I | re.S):
+        rows = re.split(r"(?:\\\\|\\tabularnewline\b|\\cr\b)(?:\[[^]]*\])?", match.group(2))
+        heading = next((
+            i for i, row in enumerate(rows)
+            if re.search(r"\bEquation\b.*&.*\bInteger solutions\b", table_text(row), re.I)
+        ), None)
+        if heading is None:
             return match.group()  # Ordinary arrays can list several equations per row.
 
         # A heading alone could also introduce a list of partial results.
@@ -326,15 +338,17 @@ def solution_tables(section: str) -> tuple[str, list[str]]:
             r"(?:^|[.!?])[^.!?]*\bsolved all [^.!?]*\bequations\b[^.!?]*\.\s*"
             r"The following table (?:lists all (?:their )?integer solutions|"
             r"gives the complete solution sets)\b",
-            re.sub(r"\s+", " ", intro), re.I,
+            table_text(intro), re.I,
         )
         if claim and not re.search(r"\b(?:not|never|if|assuming|conditionally)\b", claim[0], re.I):
-            for row in rows[1:]:
+            for row in rows[heading + 1:]:
                 cell, _, answer = row.partition("&")
                 if not answer.strip() or re.search(r"\b(?:unknown|partial|open)\b", answer, re.I):
                     continue
-                if match[1] == "array":
-                    cell = re.sub(r"\\(?:hline|midrule|toprule)\b", "", cell).strip()
+                # Arrays and tabular columns declared with >{$}...<{$}
+                # already use math mode, without delimiters in each cell.
+                if not MATH_PATTERN.search(cell):
+                    cell = re.sub(r"\\(?:hline|midrule|toprule|bottomrule)\b", "", cell).strip()
                     cell = "$" + cell + "$"
                 equations.extend(extract_math(cell))
         # Keep the solutions column and unrelated paragraphs out of the match.
@@ -472,10 +486,17 @@ def detect_resolved_entries(
     ]
     accounted = (still_present + len(resolved)) / max(len(tracked), 1)
     if tracked and accounted < MIN_ACCOUNTED_COVERAGE:
+        # Show a bounded sample of the table markup on a failed sync. This
+        # makes changes to the upstream TeX format diagnosable from CI logs.
+        context = []
+        for section in sections:
+            for match in re.finditer(r"\bfollowing[\s~]+table\b", section, re.I):
+                sample = section[max(0, match.start() - 90):match.end() + 390]
+                context.append("\nTable context: " + json.dumps(sample))
         raise SyncError(
             f"Only {accounted:.0%} of tracked open entries are accounted for by the new paper "
             f"body or explicit resolution evidence; {len(unexplained)} unexplained entries: "
-            + ", ".join(unexplained)
+            + ", ".join(unexplained) + "".join(context[:3])
         )
 
     report = {

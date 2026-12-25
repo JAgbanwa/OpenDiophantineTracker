@@ -71,6 +71,17 @@ $x^2+y^2=1$ & $(1,0)$ \\
 \end{tabular}
 """)
 
+    def test_table_with_tex_spacing_and_math_columns(self):
+        changes = r"""
+We solved all four equations left open in version~12.\ The following
+table lists all their integer solutions.
+\begin{tabular}{>{$}l<{$}l}
+\hline \textbf{Equation} & \textbf{Integer\ solutions} $(x,y)$ \\
+\hline x^2+y^2=0 & $(0,0)$ \\
+\end{tabular}
+"""
+        self.assertEqual(classify(["x^2+y^2=0"], changes), ["x^2+y^2=0"])
+
     def test_active_removal_of_displayed_pair(self):
         equations = ["x^3+y^3+z^3+t^3+s^3=0", "x^2y+y^2z+z^2t+t^2s+s^2x=0"]
         changes = rf"""
