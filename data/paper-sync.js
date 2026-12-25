@@ -829,6 +829,36 @@ window.PAPER_SYNC = {
         "https://arxiv.org/html/2404.08518v11#S8"
       ],
       "detectedBy": "paper-change-log"
+    },
+    {
+      "id": "table-12-9",
+      "resolvedIn": "v10 to v11",
+      "resolvedDate": "29 Oct 2026",
+      "note": "Section 8.10 lists the equivalent equation x^4-y^3-x+y=0 among those with all integer solutions determined. The corresponding length-9 entry was also removed.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v11#S8.SS10"
+      ],
+      "detectedBy": "paper-change-log-review"
+    },
+    {
+      "id": "table-12-12",
+      "resolvedIn": "v10 to v11",
+      "resolvedDate": "29 Oct 2026",
+      "note": "Section 8.10 lists the equivalent equation x^4-y^3+x-y=0 among those with all integer solutions determined. The corresponding length-9 entry was also removed.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v11#S8.SS10"
+      ],
+      "detectedBy": "paper-change-log-review"
+    },
+    {
+      "id": "table-12-18",
+      "resolvedIn": "v10 to v11",
+      "resolvedDate": "29 Oct 2026",
+      "note": "Section 8.10 lists the equivalent equation x^4+y^3+xy+1=0 among those with all integer solutions determined. The corresponding length-9 entry was also removed.",
+      "links": [
+        "https://arxiv.org/html/2404.08518v11#S8.SS10"
+      ],
+      "detectedBy": "paper-change-log-review"
     }
   ],
   "sourceRemaps": [
@@ -1243,7 +1273,8 @@ window.PAPER_SYNC = {
       "headline": "Automatic arXiv release synchronization.",
       "bullets": [
         "21 tracked appearance(s), representing 21 equation(s), moved to the solved archive.",
-        "Each match has explicit resolution evidence in the release change log and is absent from the new paper's open body."
+        "Each match has explicit resolution evidence in the release change log and is absent from the new paper's open body.",
+        "A later review matched the three remaining length-9 entries to equations already resolved in this release, bringing the total to 24 appearances of 21 equations."
       ],
       "links": [
         "https://arxiv.org/html/2404.08518v11#S8"

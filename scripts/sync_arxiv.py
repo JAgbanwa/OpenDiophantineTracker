@@ -15,6 +15,7 @@ import tarfile
 import time
 import urllib.error
 import urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 
@@ -215,6 +216,7 @@ def normalize_equation(value: str) -> str:
 MATH_PATTERN = re.compile(
     r"\$\$(.*?)\$\$"
     r"|\\\[(.*?)\\\]"
+    r"|\\\((.*?)\\\)"
     r"|\\begin\{(?:equation\*?|align\*?|aligned)\}(.*?)\\end\{(?:equation\*?|align\*?|aligned)\}"
     r"|(?<!\$)\$(?!\$)(.*?)(?<!\\)\$(?!\$)",
     flags=re.S,
@@ -240,6 +242,11 @@ def extract_math(source: str) -> list[str]:
             normalized = normalize_equation(expression)
             if normalized:
                 chunks.append(normalized)
+                # Expand a single \pm in the body as well as the change log
+                # so an open pair vetoes the removal of either sign.
+                if "=" in normalized and normalized.count("+/-") == 1 and "-/+" not in normalized:
+                    for sign in "+-":
+                        chunks.append(normalize_monomials(normalized.replace("+/-", sign)))
     return chunks
 
 
@@ -268,10 +275,72 @@ def extract_change_section(source: str, old_number: int, new_number: int) -> str
     return source[match.end():end]
 
 
+@lru_cache(maxsize=4096)
+def equation_key(value: str) -> str:
+    """Compare flat sums by moving negative terms across the equals sign.
+
+    The same entry can occur as y^3-y=x^4-x and x^4-y^3-x+y=0. Keep
+    coefficients, signs and multiplicity, and leave compound TeX untouched.
+    """
+    term = r"(?:[0-9]+|[0-9]*(?:[a-z](?:\^[0-9]+)?)+)"
+    side = rf"-?{term}(?:[+-]{term})*"
+    if not re.fullmatch(rf"{side}={side}", value):
+        return value
+    groups = [[], []]
+    for index, expression in enumerate(value.split("=")):
+        for sign, monomial in re.findall(r"([+-]?)([^+-]+)", expression):
+            if monomial != "0":
+                groups[1 - index if sign == "-" else index].append(monomial)
+    return "=".join(sorted("+".join(sorted(group)) or "0" for group in groups))
+
+
+def unique_equation_count(entries: list[dict]) -> int:
+    return len({equation_key(normalize_equation(entry["equation"])) for entry in entries})
+
+
 def equation_present(target: str, corpus: list[str]) -> bool:
     if len(target) < 5 or "=" not in target:
         return False
-    return target in corpus
+    key = equation_key(target)
+    return any(key == equation_key(other) for other in corpus)
+
+
+TABLE_PATTERN = re.compile(r"\\begin\{(tabular\*?|array|longtable)\}(.*?)\\end\{\1\}", re.S)
+
+
+def solution_tables(section: str) -> tuple[str, list[str]]:
+    """Isolate tables of complete solutions from the surrounding prose."""
+    equations = []
+    previous_end = 0
+
+    def replace_table(match: re.Match) -> str:
+        nonlocal previous_end
+        intro = section[previous_end:match.start()]
+        previous_end = match.end()
+        rows = re.split(r"\\\\(?:\[[^]]*\])?", match.group(2))
+        if not re.search(r"\bEquation\b.*&.*\bInteger\s+solutions\b", rows[0], re.I | re.S):
+            return match.group()  # Ordinary arrays can list several equations per row.
+
+        # A heading alone could also introduce a list of partial results.
+        claim = re.search(
+            r"(?:^|[.!?])[^.!?]*\bsolved all [^.!?]*\bequations\b[^.!?]*\.\s*"
+            r"The following table (?:lists all (?:their )?integer solutions|"
+            r"gives the complete solution sets)\b",
+            re.sub(r"\s+", " ", intro), re.I,
+        )
+        if claim and not re.search(r"\b(?:not|never|if|assuming|conditionally)\b", claim[0], re.I):
+            for row in rows[1:]:
+                cell, _, answer = row.partition("&")
+                if not answer.strip() or re.search(r"\b(?:unknown|partial|open)\b", answer, re.I):
+                    continue
+                if match[1] == "array":
+                    cell = re.sub(r"\\(?:hline|midrule|toprule)\b", "", cell).strip()
+                    cell = "$" + cell + "$"
+                equations.extend(extract_math(cell))
+        # Keep the solutions column and unrelated paragraphs out of the match.
+        return "\n\n"
+
+    return TABLE_PATTERN.sub(replace_table, section), equations
 
 
 def resolution_math(change_section: str) -> list[str]:
@@ -288,7 +357,11 @@ def resolution_math(change_section: str) -> list[str]:
         r"\b(?:not|never|unsolved|unresolved)\b|\b(?:still|remains?|remain)\s+open\b",
         re.I,
     )
-    expressions = []
+    change_section, expressions = solution_tables(change_section.replace("~", " "))
+    change_section = re.sub(
+        r"\n\s*\n(?=We\s+have\s+(?:therefore\s+)?removed\s+both\b)",
+        "\n", change_section, flags=re.I,
+    )
     for paragraph in re.split(r"\n\s*\n", change_section):
         # Negations in displayed mathematics or a proof (e.g. 'not a square')
         # do not negate a separate sentence explicitly reporting a removal.
@@ -302,19 +375,65 @@ def resolution_math(change_section: str) -> list[str]:
         )
         if any(
             ambiguous_status.search(text) and not extract_math(sentence)
+            and not re.search(r"\bTable\b.*\blists\b.*\bfor which Problem\b", text, re.I | re.S)
             for sentence, text in zip(sentences, prose)
         ):
             continue
-        evidence = any(affirmative.search(s) and not uncertain.search(s) for s in prose)
+        equations = [eq for eq in extract_math(paragraph) if "=" in eq]
+        candidates = []
+        for sentence, text in zip(sentences, prose):
+            if uncertain.search(text):
+                continue
+            claim = re.search(r"\bdetermined\s+all\s+integer\s+solutions\s+(?:of|to)\b", sentence, re.I)
+            if claim:
+                candidates.extend(extract_math(sentence[claim.end():]))
+            if len(equations) == 2 and re.search(
+                r"\bwe\s+have\s+(?:therefore\s+)?removed\s+both\s+"
+                r"(?:these\s+)?(?:[\w-]+\s+)?equations\b", text, re.I,
+            ):
+                candidates.extend(equations)
+            if affirmative.search(text):
+                candidates.extend(equations)
         blocked = {
-            equation
+            equation_key(equation)
             for sentence, text in zip(sentences, prose)
             if uncertain.search(text)
             for equation in extract_math(sentence)
         }
-        if evidence:
-            expressions.extend(eq for eq in extract_math(paragraph) if eq not in blocked)
+        expressions.extend(eq for eq in candidates if equation_key(eq) not in blocked)
     return expressions
+
+
+def integer_witnesses(section: str) -> list[str]:
+    """A concrete integer witness settles existence (P6) only."""
+    witnesses = []
+    blocks = list(MATH_PATTERN.finditer(section))
+    for index, (point, equation) in enumerate(zip(blocks, blocks[1:])):
+        before = section[blocks[index - 1].end() if index else 0:point.start()]
+        if not re.search(r"\bfound\s+(?:the|an)\s+integer\s+solution\s*$", before, re.I):
+            continue
+        if re.search(r"\b(?:not|never|if)\b[^.!?]*$", before, re.I):
+            continue
+        bridge = section[point.end():equation.start()]
+        if not re.fullmatch(r"\s*(?:of|to)(?:\s+the\s+equation)?\s*", bridge, re.I):
+            continue
+        coordinates = next(group for group in point.groups() if group is not None)
+        if re.fullmatch(r"\([a-z](?:,[a-z])+\)=\(-?\d+(?:,-?\d+)+\)", normalize_equation(coordinates)):
+            witnesses.extend(extract_math(equation.group()))
+    return witnesses
+
+
+def release_resolutions(entries: list[dict], section: str) -> tuple[set[str], bool]:
+    general = resolution_math(section)
+    witnesses = integer_witnesses(section)
+    ids = set()
+    for entry in entries:
+        equation = normalize_equation(entry["equation"])
+        if equation_present(equation, general) or (
+            entry.get("problem") == "P6" and equation_present(equation, witnesses)
+        ):
+            ids.add(entry["id"])
+    return ids, bool(general or witnesses)
 
 
 def detect_resolved_entries(
@@ -325,15 +444,15 @@ def detect_resolved_entries(
 ) -> tuple[list[dict], dict]:
     uncommented = strip_tex_comments(tex_source)
     main_body = uncommented[:changes_start(uncommented)]
-    change_section = "\n\n".join(
+    sections = [
         extract_change_section(uncommented, number - 1, number)
         for number in range(old_number + 1, new_number + 1)
-    )
+    ]
     main_math = extract_math(main_body)
-    change_math = extract_math(change_section)
-    supported_math = resolution_math(change_section)
 
     tracked = [entry for entry in entries if normalize_equation(entry.get("equation", ""))]
+    evidence = [release_resolutions(tracked, section) for section in sections]
+    supported_ids = set().union(*(ids for ids, _ in evidence))
     still_present = sum(
         equation_present(normalize_equation(entry["equation"]), main_math)
         for entry in tracked
@@ -342,7 +461,7 @@ def detect_resolved_entries(
     resolved = []
     for entry in tracked:
         equation = normalize_equation(entry["equation"])
-        if equation_present(equation, supported_math) and not equation_present(equation, main_math):
+        if entry["id"] in supported_ids and not equation_present(equation, main_math):
             resolved.append(entry)
 
     resolved_ids = {entry["id"] for entry in resolved}
@@ -367,10 +486,10 @@ def detect_resolved_entries(
         "accountedCoverage": round(accounted, 4),
         "unexplainedOpenEntries": len(unexplained),
         "unexplainedEntryIds": unexplained,
-        "changeMathExpressions": len(change_math),
+        "changeMathExpressions": sum(len(extract_math(section)) for section in sections),
         "resolvedEntryAppearances": len(resolved),
-        "resolvedUniqueEquations": len({normalize_equation(entry["equation"]) for entry in resolved}),
-        "changeLogHasResolutionLanguage": bool(supported_math),
+        "resolvedUniqueEquations": unique_equation_count(resolved),
+        "changeLogHasResolutionLanguage": any(found for _, found in evidence),
     }
     return resolved, report
 
@@ -445,7 +564,7 @@ def make_event(
     resolved: list[dict],
     report: dict,
 ) -> dict:
-    unique_equations = len({normalize_equation(entry["equation"]) for entry in resolved})
+    unique_equations = unique_equation_count(resolved)
     if resolved:
         bullets = [
             f"{len(resolved)} tracked appearance(s), representing {unique_equations} equation(s), moved to the solved archive.",
@@ -503,19 +622,17 @@ def synchronize(
         for new_number in range(current_number + 1, latest_number + 1):
             old_number = new_number - 1
             change_section = extract_change_section(uncommented, old_number, new_number)
-            release_math = resolution_math(change_section)
+            release_ids, has_evidence = release_resolutions(resolved, change_section)
             new_resolutions = [
                 entry for entry in resolved if entry["id"] not in known_resolved
-                and equation_present(normalize_equation(entry["equation"]), release_math)
+                and entry["id"] in release_ids
             ]
             report = dict(coverage_report)
             report.update({
                 "changeMathExpressions": len(extract_math(change_section)),
                 "resolvedEntryAppearances": len(new_resolutions),
-                "resolvedUniqueEquations": len({
-                    normalize_equation(entry["equation"]) for entry in new_resolutions
-                }),
-                "changeLogHasResolutionLanguage": bool(release_math),
+                "resolvedUniqueEquations": unique_equation_count(new_resolutions),
+                "changeLogHasResolutionLanguage": has_evidence,
             })
             report["version"] = f"v{old_number} to v{new_number}"
             reports.append(report)

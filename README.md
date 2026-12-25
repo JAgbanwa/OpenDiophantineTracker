@@ -7,7 +7,7 @@ Live site: <https://jagbanwa.github.io/OpenDiophantineTracker/>
 
 ## What It Tracks
 
-- Current open entries from the paper's v9 tables and narrative sections.
+- Open entries from the seed catalogue and later curated additions.
 - Solved or removed entries from the paper's version-change log.
 - Problem families such as polynomial parametrization, finiteness, integer-solution existence, homogeneous cases, and Fermat-type primitive-solution lists.
 - Local curator notes and status overrides stored in the browser.
@@ -35,7 +35,9 @@ Live site: <https://jagbanwa.github.io/OpenDiophantineTracker/>
 
 ## Data Provenance
 
-Seed data and the generated synchronization ledger reflect `arXiv:2404.08518v9`, last revised 30 Aug 2026.
+The tracker started with the v8 catalogue and includes curated v9 additions. The site displays the latest
+version checked by the synchronization ledger. Automatic checks update the status of tracked entries.
+Adding new equations to the catalogue still requires review.
 
 Primary source:
 
@@ -54,8 +56,8 @@ When arXiv publishes a new version, `scripts/sync_arxiv.py`:
 
 1. Downloads the versioned TeX source from arXiv.
 2. Reads every unseen "Changes between versions" subsection.
-3. Matches complete equations against the new paper body, recognizing simple reordered monomial factors such as `xy^2` and `y^2x`.
-4. Moves an entry to the solved archive only when its change-log paragraph explicitly reports a resolution or removal and the equation is absent from the current open body. Mere mentions and negated resolution claims do not qualify.
+3. Matches complete equations against the paper body. It recognizes reordered monomial factors, terms moved across the equals sign in simple sums, and both cases of a single `\pm`.
+4. Archives an entry only if it is absent from the open body and the change log gives explicit evidence. For tables reporting complete solutions, the parser reads the equation column. A single reported integer solution qualifies only for integer existence (Problem 6).
 5. Updates `data/paper-sync.js`, commits it with the GitHub Actions bot, and lets GitHub Pages republish the site.
 
 The parser checks source structure and requires at least 95% of tracked open entries to be accounted for by either
